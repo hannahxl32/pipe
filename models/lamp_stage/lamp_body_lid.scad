@@ -146,16 +146,11 @@ difference(){
             }
         }
 
-        // lens mount
-        translate([-5,optical_elements_back_dist,0]){
-            translate([10,0,0])cylinder(6,5,5);
-            translate([-10,0,0])cylinder(6,5,5);
-        }
-
         // lamp mount
-        translate([-35,optical_elements_back_dist,0]){
-            translate([10,0,0])cylinder(6,5,5);
-            translate([-10,0,0])cylinder(6,5,5);
+        translate([-20,optical_elements_back_dist,0]){
+            translate([25,0,0])cylinder(6,5,5);
+            translate([-25,15,0])cylinder(6,5,5);
+            translate([-25,-15,0])cylinder(6,5,5);
         }
     }
 
@@ -177,18 +172,12 @@ difference(){
         }
     }
 
-    // lens mount
-    translate([-5,optical_elements_back_dist,0]){
-        translate([-10/2,-40/2,-1])cube([10,40,100]);
-        translate([10,0,0])thread_cyl();
-        translate([-10,0,0])thread_cyl();
-    }
-
     // lamp mount
-    translate([-35,optical_elements_back_dist,0]){
-        translate([-10/2,-30/2,-1])cube([10,30,100]);
-        translate([10,0,0])thread_cyl();
-        translate([-10,0,0])thread_cyl();
+    translate([-20,optical_elements_back_dist,0]){
+        translate([-40/2,-40/2,-1])cube([40,40,100]);
+        translate([25,0,0])thread_cyl();
+        translate([-25,15,0])thread_cyl();
+        translate([-25,-15,0])thread_cyl();
     }
 
     //translate([30,25,0])countersink_cyl();

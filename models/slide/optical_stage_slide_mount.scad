@@ -7,13 +7,13 @@ sh_thread_depth = 6;
 sh_through_wide = 5;
 
 
-mounting_holes_height = 68;
-mounting_holes_width = 35;
+flow_cell_width = 68;
+flow_cell_height = 35;
 
 slide_height = 26.5;
 slide_width = 77;
 
-fluidics_gap = 50;
+clamp_gap = 60;
 mount_gap = 30;
 
 translate([0,0,0])difference() {
@@ -27,10 +27,10 @@ translate([0,0,0])difference() {
             translate([(-15/2),-45/2,0])cube([15,45,10]);
         }
         hull() {
-            translate([-mounting_holes_height/2,-mounting_holes_width/2,0])cylinder(10,5,5);
-            translate([-mounting_holes_height/2,mounting_holes_width/2,0])cylinder(10,5,5);
-            translate([mounting_holes_height/2,-mounting_holes_width/2,0])cylinder(10,5,5);
-            translate([mounting_holes_height/2,mounting_holes_width/2,0])cylinder(10,5,5);
+            translate([-flow_cell_width/2,-flow_cell_height/2,0])cylinder(10,5,5);
+            translate([-flow_cell_width/2,flow_cell_height/2,0])cylinder(10,5,5);
+            translate([flow_cell_width/2,-flow_cell_height/2,0])cylinder(10,5,5);
+            translate([flow_cell_width/2,flow_cell_height/2,0])cylinder(10,5,5);
         }
 
         hull() {
@@ -57,20 +57,20 @@ translate([0,0,0])difference() {
     //translate([-60/2,-25/2,5])cube([60,25,100]);
     
 
-    translate([0,mounting_holes_width / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
-    translate([0,-mounting_holes_width / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
-    translate([-fluidics_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
-    translate([-fluidics_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
-    translate([fluidics_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
-    translate([fluidics_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
+    translate([0,flow_cell_height / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
+    translate([0,-flow_cell_height / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
+    translate([-clamp_gap/2,flow_cell_height / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
+    translate([-clamp_gap/2,-flow_cell_height / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
+    translate([clamp_gap/2,flow_cell_height / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
+    translate([clamp_gap/2,-flow_cell_height / 2,-1])cylinder(30, sh_thread/2, sh_thread/2);
 
 
-    translate([-mount_gap/2,mounting_holes_width / 2 + 10,5])rotate([90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
-    translate([-mount_gap/2,-mounting_holes_width / 2 - 10,5])rotate([-90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
-    translate([mount_gap/2,mounting_holes_width / 2 + 10,5])rotate([90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
-    translate([mount_gap/2,-mounting_holes_width / 2 - 10,5])rotate([-90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
-    //translate([-mount_gap/2,mounting_holes_width / 2 - 5,5])rotate([90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
-    //translate([-mount_gap/2,-mounting_holes_width / 2 + 5,5])rotate([-90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
-    //translate([mount_gap/2,mounting_holes_width / 2 - 5,5])rotate([90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
-    //translate([mount_gap/2,-mounting_holes_width / 2 + 5,5])rotate([-90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
+    translate([-mount_gap/2,flow_cell_height / 2 + 10,5])rotate([90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
+    translate([-mount_gap/2,-flow_cell_height / 2 - 10,5])rotate([-90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
+    translate([mount_gap/2,flow_cell_height / 2 + 10,5])rotate([90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
+    translate([mount_gap/2,-flow_cell_height / 2 - 10,5])rotate([-90,0,0])cylinder(15, sh_thread/2, sh_thread/2);
+    //translate([-mount_gap/2,flow_cell_height / 2 - 5,5])rotate([90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
+    //translate([-mount_gap/2,-flow_cell_height / 2 + 5,5])rotate([-90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
+    //translate([mount_gap/2,flow_cell_height / 2 - 5,5])rotate([90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
+    //translate([mount_gap/2,-flow_cell_height / 2 + 5,5])rotate([-90,0,0])cylinder(20, sh_through_wide/2, sh_through_wide/2);
 }

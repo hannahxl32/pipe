@@ -11,7 +11,7 @@ mounting_holes_width = 35;
 slide_height = 26.5;
 slide_width = 77;
 
-fluidics_gap = 50;
+clamp_gap = 60;
 
 washer_thickness = 0.8;
 washer_od = 14; // Note washer inner dia must be > 8 & < 10 
@@ -53,10 +53,10 @@ difference() {
 
     translate([0,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
     translate([0,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([-fluidics_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([-fluidics_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([fluidics_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([fluidics_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+    translate([-clamp_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+    translate([-clamp_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+    translate([clamp_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+    translate([clamp_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
 
     
     
