@@ -14,27 +14,23 @@ This project would not have been possible without the work of the team at FairSc
 
 ## Non-printable parts required
 
-- 2x 8mm ID, 14mm OD, 0.5mm thick washer (stainless steel preferably, although copper crush washers also work)
 - ~50 M3 16mm countersunk hex bolts
 - ~50 M3 4-6mm brass threaded inserts
 - 2x 6x2mm o-ring
-- 1x 12x2mm o-ring
-- 2x 10x2mm o-ring
 - 1x 38x3mm o-ring
-- 4x Female Luer Lock to 2.4mm silicone tube ID fittings
-- 4x Male Luer Lock to 2.4mm silicone tube ID fittings
+- 2x M5 to 2.4mm silicone tube ID plastic fittings
 - About 1m 2mm ID silicone tube
 - Standard microscope slide (75x26x1mm)
-- 2x 25mm diameter CO2 laser cutter Molybdenum mirrors
-- Piece (75x26x2mm) of clear acrylic or polycarbonate with two 5mm holes drilled 50mm apart, centered
-- Single segment (10-30mm) of 12v white LED strip
+- 3x 25mmx30mm first reflecting surface mirrors
+- Piece (75x26x2mm) of clear acrylic or polycarbonate with two M5 holes drilled 45mm apart, centered (drawings included)
+- 12v white LED cob chip
 - Peristaltic pump with 2mm silicone tube fittings
-- Standard optical microscope condenser
-- Standard Plan 10/0.25 Objective with RMS thread (must NOT be infinity-corrected)
+- Standard Plan 10x/0.25 Objective with RMS thread (must NOT be infinity-corrected)
+- Standard Plan 4x Objective with RMS thread
 - Raspberry Pi 3 B+ (or Later) and power supply
-- Raspberry Pi Camera Module 3
+- Raspberry Pi Camera Module 3 (With lens removed)
 - 12V 2A power supply
-- 2x step-down DC-DC converters 12V input 5V 2A(minimum) output
+- 3x step-down DC-DC converters 12V input 5V 2A(minimum) output
 
 ## Notes on printing
 
