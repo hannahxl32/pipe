@@ -19,6 +19,9 @@ mount_gap = 30;
 
 plate_thickness = 5;
 
+glass_shoulder_thickness = 2; 
+glass_shoulder_min_diameter = 1;
+
 // V3
 module countersink_cyl() {
     translate([0,0,-50])cylinder(100, sh_through/2, sh_through/2);
@@ -47,10 +50,15 @@ translate([0,0,0])difference() {
             translate([(-15/2),-45/2,0])cube([15,45,plate_thickness]);
         }
         hull() {
-            translate([-flow_cell_width/2,-flow_cell_height/2,0])cylinder(plate_thickness,5,5);
-            translate([-flow_cell_width/2,flow_cell_height/2,0])cylinder(plate_thickness,5,5);
-            translate([flow_cell_width/2,-flow_cell_height/2,0])cylinder(plate_thickness,5,5);
-            translate([flow_cell_width/2,flow_cell_height/2,0])cylinder(plate_thickness,5,5);
+            translate([-flow_cell_width/2,-flow_cell_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
+            translate([-flow_cell_width/2,flow_cell_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
+            translate([flow_cell_width/2,-flow_cell_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
+            translate([flow_cell_width/2,flow_cell_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
+
+            translate([-slide_width/2,-slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
+            translate([slide_width/2,-slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
+            translate([-slide_width/2,slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
+            translate([slide_width/2,slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
         }
 
         hull() {
@@ -63,12 +71,15 @@ translate([0,0,0])difference() {
             translate([(-15/2) + 15,-45/2,0])cube([15,45,plate_thickness]);
         }
     }
+
+    // plate hole
+    translate([-slide_width/2, -slide_height/2, plate_thickness])cube([slide_width, slide_height, 20]);
     
     // optical hole
-    translate([0,0,-1])cylinder(20, 18/2, 18/2);
+    translate([0,0,0])cylinder(20, 18/2, 18/2);
     hull() {
-        translate([0,0,1])cylinder(5, 18/2, 26/2);
-        translate([0,0,6])cylinder(10, 26/2, 26/2);
+        translate([0,0,0])cylinder(3, 18/2, 18/2);
+        translate([0,0,-1])cylinder(1, (18/2) + 3, (18/2) + 3);
     }
     
     // fluidics holes
@@ -79,11 +90,11 @@ translate([0,0,0])difference() {
     //translate([-60/2,-25/2,5])cube([60,25,100]);
     
 
-    translate([0,flow_cell_height / 2,plate_thickness])countersink_cyl();
-    translate([0,-flow_cell_height / 2,plate_thickness])countersink_cyl();
-    translate([-clamp_gap/2,flow_cell_height / 2,plate_thickness])countersink_cyl();
-    translate([-clamp_gap/2,-flow_cell_height / 2,plate_thickness])countersink_cyl();
-    translate([clamp_gap/2,flow_cell_height / 2,plate_thickness])countersink_cyl();
-    translate([clamp_gap/2,-flow_cell_height / 2,plate_thickness])countersink_cyl();
+    translate([0,flow_cell_height / 2,0])mirror([0,0,1])countersink_cyl();
+    translate([0,-flow_cell_height / 2,0])mirror([0,0,1])countersink_cyl();
+    translate([-clamp_gap/2,flow_cell_height / 2,0])mirror([0,0,1])countersink_cyl();
+    translate([-clamp_gap/2,-flow_cell_height / 2,0])mirror([0,0,1])countersink_cyl();
+    translate([clamp_gap/2,flow_cell_height / 2,0])mirror([0,0,1])countersink_cyl();
+    translate([clamp_gap/2,-flow_cell_height / 2,0])mirror([0,0,1])countersink_cyl();
 
 }

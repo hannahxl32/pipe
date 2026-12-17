@@ -25,74 +25,79 @@ luer_o_ring_thickness = 0.8;
 
 luer_shoulder_thickness = luer_shoulder_height + luer_o_ring_thickness;
 
-plate_thickness = 2;
+plate_thickness = 2; // This will end up being the height of the flow-cell volume
 
-glass_shoulder_thickness = 1; 
+glass_shoulder_thickness = 0.8; // NOTE: This should be thinner than your blank slide. 0.8 works well for standard microscope slides, and provides a sufficient lip for locating 2mm acrylic slides.
+glass_shoulder_min_diameter = 1;
 
 function nlf(input) = 1 - sin((1-input) * 90);
 
-horiz_oring_segments = 5;
-module oring_slice_half(ld,sd,t_add,thickness) {
-    for (i = [0:1:horiz_oring_segments-1]) {
-        iratio_1 = nlf((i/horiz_oring_segments));
-        iratio_2 = nlf(((i+1)/horiz_oring_segments));
-        bdia1 = (ld*(iratio_1)) + (sd*(1-iratio_1));
-        tdia1 = bdia1 + t_add;
-        bdia2 = (ld*(iratio_2)) + (sd*(1-iratio_2));
-        tdia2 = bdia2 + t_add;
-        disp_prop1 = (i/horiz_oring_segments);
-        disp_prop2 = ((i+1)/horiz_oring_segments);
-        disp1 = disp_prop1 * (fluidics_gap/2);
-        disp2 = disp_prop2 * (fluidics_gap/2);
-        hull() {
-            translate([disp1,0,0])cylinder(thickness, bdia1/2, tdia1/2);
-            translate([disp2,0,0])cylinder(thickness, bdia2/2, tdia2/2);
+horiz_oring_segments = 4;
+vert_oring_segments = 8;
+bulge_add_dia = 1;
+module oring_half(ld,sd,t_add,thickness) {
+    union() {
+        for (i = [0:1:horiz_oring_segments-1]) {
+            hull() {
+                for (j = [0:1:vert_oring_segments-1]) {
+                    c_b_add = cos(((j/vert_oring_segments) - 0.5) * 180) * t_add;
+                    c_t_add = cos((((j+1)/vert_oring_segments) - 0.5) * 180) * t_add;
+                    iratio_1 = nlf((i/horiz_oring_segments));
+                    iratio_2 = nlf(((i+1)/horiz_oring_segments));
+                    adia1 = (ld*(iratio_1)) + (sd*(1-iratio_1));
+                    tdia1 = adia1 + c_t_add;
+                    bdia1 = adia1 + c_b_add;
+                    adia2 = (ld*(iratio_2)) + (sd*(1-iratio_2));
+                    tdia2 = adia2 + c_t_add;
+                    bdia2 = adia2 + c_b_add;
+                    disp_prop1 = (i/horiz_oring_segments);
+                    disp_prop2 = ((i+1)/horiz_oring_segments);
+                    disp1 = disp_prop1 * (fluidics_gap/2);
+                    disp2 = disp_prop2 * (fluidics_gap/2);
+                    translate([disp1,0,(thickness/vert_oring_segments) * j])cylinder(thickness/vert_oring_segments, bdia1/2, tdia1/2);
+                    translate([disp2,0,(thickness/vert_oring_segments) * j])cylinder(thickness/vert_oring_segments, bdia2/2, tdia2/2);
+                }
+            }
         }
     }
 }
 
-vert_oring_segments = 5;
-bulge_add_dia = 1;
 module oring(ld=15,sd=5,t_add=0.5,thickness=2) {
-    for (i = [0:1:vert_oring_segments-1]) {
-        add_t = bulge_add_dia * cos((((i + 1)/vert_oring_segments) - 0.5) * 180);
-        add_b = bulge_add_dia * cos(((i/vert_oring_segments) - 0.5) * 180);
-        translate([0,0,(thickness/vert_oring_segments) * i])    oring_slice_half(ld+add_b,sd+add_b,add_t - add_b,thickness/vert_oring_segments);
-        mirror([1,0,0])translate([0,0,(thickness/vert_oring_segments) * i])    oring_slice_half(ld+add_b,sd+add_b,add_t - add_b,thickness/vert_oring_segments);
-    }
-}
+    
+        oring_half(ld,sd,t_add,thickness);
+        mirror([1,0,0])oring_half(ld,sd,t_add,thickness);
 
-//translate([0,0,2])oring(13,7.5);
+}
 
 difference() {
     union() {
         hull() {
-            translate([-mounting_holes_height/2,-mounting_holes_width/2,0])cylinder(plate_thickness,5,5);
-            translate([-mounting_holes_height/2,mounting_holes_width/2,0])cylinder(plate_thickness,5,5);
-            translate([mounting_holes_height/2,-mounting_holes_width/2,0])cylinder(plate_thickness,5,5);
-            translate([mounting_holes_height/2,mounting_holes_width/2,0])cylinder(plate_thickness,5,5);
-        }
+            translate([-mounting_holes_height/2,-mounting_holes_width/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
+            translate([-mounting_holes_height/2,mounting_holes_width/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
+            translate([mounting_holes_height/2,-mounting_holes_width/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
+            translate([mounting_holes_height/2,mounting_holes_width/2,0])cylinder(plate_thickness+glass_shoulder_thickness,5,5);
 
-        translate([-slide_width/2-0.5, -slide_height/2-1, 0])cube([6,6, plate_thickness+glass_shoulder_thickness]);
-        translate([-slide_width/2-0.5, slide_height/2-5, 0])cube([6,6, plate_thickness+glass_shoulder_thickness]);
-        translate([slide_width/2-5.5, -slide_height/2-1, 0])cube([6,6, plate_thickness+glass_shoulder_thickness]);
-        translate([slide_width/2-5.5, slide_height/2-5, 0])cube([6,6, plate_thickness+glass_shoulder_thickness]);
+            translate([-slide_width/2,-slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
+            translate([slide_width/2,-slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
+            translate([-slide_width/2,slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
+            translate([slide_width/2,slide_height/2,0])cylinder(plate_thickness+glass_shoulder_thickness,glass_shoulder_min_diameter,glass_shoulder_min_diameter);
+        }
     }
         
        
-    
-    translate([0,0,-0.25])oring(13,7.5,1,plate_thickness + 0.5);
-    
-    
-    translate([-slide_width/2, -slide_height/2, plate_thickness])cube([slide_width, slide_height, 20]);
+    union() {
+        translate([0,0,-0.5])oring(13.25,8,1,plate_thickness + 1);
+        
+        
+        translate([-slide_width/2, -slide_height/2, plate_thickness])cube([slide_width, slide_height, 20]);
 
-    translate([0,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([0,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([-clamp_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([-clamp_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([clamp_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-    translate([clamp_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
-
+        translate([0,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+        translate([0,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+        translate([-clamp_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+        translate([-clamp_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+        translate([clamp_gap/2,mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+        translate([clamp_gap/2,-mounting_holes_width / 2,-1])cylinder(30, sh_through/2, sh_through/2);
+    }
     
     
 

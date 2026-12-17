@@ -33,6 +33,10 @@ This project would not have been possible without the work of the team at FairSc
 - 12V 1.5A (minimum) power supply
 - 3x step-down DC-DC converters 12V input 5V 2A(minimum) output
 
+## Limits on primary objective
+
+The PIPE as originally designed needs a working distance of 4mm to image the full volume. 2mm is "wasted" on the flow cell wall, and the actual flow chamber is 2mm thick. Most 10x Objectives will have a working distance grater than 4mm, so you will likely be fine. This becomes an issue if you wish to run higher power objectives however. The flow-cell is designed to take the external dimensions of a standard microscope slide, so you can replace the 2mm acrylic blank with a strong, glass-based slide. I have had mixed success with this, where the stress of the clamping force sometimes causes a rapid unscheduled dissasembly of the flow cell. The electronics are mostly shielded from this potential catastrophe, but you should keep this in mind when deciding how to orient your PIPE.
+
 ## Notes on printing
 
 All components have been printed successfully on a stock Creality Ender 3. For most pieces, the default print settings are 0.4mm layer heights with the "SUPERDRAFT" speed preset in Prusa Slicer. The only exceptions are:
